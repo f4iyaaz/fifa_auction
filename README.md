@@ -196,7 +196,7 @@ network:
 ```
 5. Each friend opens `http://<your-local-ip>:5173` on their own device.
 
-## Game Rules
+## Auction Rules
 
 1. All participants start with an equal, host-defined budget.
 2. Each participant privately builds a wishlist of players before the

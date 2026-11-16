@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = `http://${window.location.hostname}:8000`;
 
 function App() {
   const [name, setName] = useState("");
@@ -58,6 +58,17 @@ function App() {
     setJoinedCode(null);
     setParticipantId(null);
     setScreen("lobby");
+
+    // reset everything tied to the old auction
+    setWishlist([]);
+    setStatus(null);
+    setResults([]);
+    setSearch("");
+    setPositionFilter("");
+    setMinRating("");
+    setBidAmount("");
+    setMessage("");
+    setPage("game");
   }
 
   async function handleCreate() {
@@ -227,6 +238,11 @@ function App() {
       return (
         <div className="page">
           <h1>Build Your Wishlist</h1>
+
+          <div className="code-box">
+            <span className="code-label">Share this code so friends can join</span>
+            <span className="code-value">{joinedCode}</span>
+          </div>
 
           <div className="wishlist-layout">
             <div className="wishlist-search-col">
@@ -455,7 +471,7 @@ function App() {
             </button>
           )}
           <button style={{ width: "100%", marginTop: "10px" }} onClick={handleLeave}>
-            Leave (for testing)
+            Leave
           </button>
           {message && <p className="error-text">{message}</p>}
         </div>

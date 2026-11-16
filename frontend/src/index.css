@@ -329,6 +329,29 @@ ul {
   flex: 0 0 240px;
 }
 
+.code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--turf);
+  border: 1px dashed var(--gold);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 14px;
+}
+
+.code-label {
+  font-size: 12px;
+  color: #A9C7BB;
+}
+
+.code-value {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
 @media (min-width: 720px) {
   .app-shell {
     display: flex;
