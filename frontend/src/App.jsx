@@ -487,7 +487,7 @@ function App() {
       <div className="lobby">
         <div className="lobby-card">
           <h1>FIFA Auction</h1>
-          <p className="lobby-sub">Draft your dream squad, one bid at a time.</p>
+          {/* <p className="lobby-sub">Draft your dream squad, one bid at a time.</p> */}
 
           <input
             type="text"
