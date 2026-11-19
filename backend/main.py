@@ -1,4 +1,5 @@
 import re
+import os
 import random
 import uuid
 from fastapi import FastAPI, Query, HTTPException
@@ -12,9 +13,12 @@ MIN_BID = 20
 
 app = FastAPI()
 
+FRONTEND_URL = os.environ.get("FRONTEND_URL", "")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[FRONTEND_URL] if FRONTEND_URL else [],
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+):5173",
     allow_methods=["*"],
     allow_headers=["*"],
 )
