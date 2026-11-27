@@ -370,6 +370,25 @@ ul {
   flex: 1;
 }
 
+.bid-list {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #2A4A40;
+}
+
+.bid-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #A9C7BB;
+  padding: 2px 0;
+}
+
+.bid-list li.bid-winner {
+  color: var(--gold);
+  font-weight: 600;
+}
+
 @media (min-width: 720px) {
   .app-shell {
     display: flex;

@@ -253,7 +253,7 @@ function App() {
           <h1>Build Your Wishlist</h1>
 
           <div className="code-box">
-            <span className="code-label">Share this code so friends can join</span>
+            <span className="code-label">Joining code</span>
             <span className="code-value">{joinedCode}</span>
           </div>
 
@@ -384,6 +384,24 @@ function App() {
                     {status.last_result.tied.join(" and ")} for {status.last_result.player}.
                     Re-bidding...
                   </>
+                )}
+
+                {status.last_result.bids && (
+                  <ul className="bid-list">
+                    {Object.entries(status.last_result.bids)
+                      .sort(([, a], [, b]) => (b ?? -1) - (a ?? -1))
+                      .map(([bidder, amount]) => (
+                        <li
+                          key={bidder}
+                          className={
+                            status.last_result.winner === bidder ? "bid-winner" : ""
+                          }
+                        >
+                          <span>{bidder}</span>
+                          <span>{amount === null ? "Pass" : amount}</span>
+                        </li>
+                      ))}
+                  </ul>
                 )}
               </div>
             )}
