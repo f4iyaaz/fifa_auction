@@ -33,6 +33,7 @@ function App() {
   const [results, setResults] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [bidAmount, setBidAmount] = useState("");
+  const [confirmingBid, setConfirmingBid] = useState(false);
 
   function changeScreen(newScreen) {
     localStorage.setItem("screen", newScreen);
@@ -175,6 +176,16 @@ function App() {
     setMessage("");
   }
 
+  function handleBidClick() {
+    const amount = Number(bidAmount);
+    if (!bidAmount || !Number.isInteger(amount) || amount <= 0) {
+      setMessage("Enter a valid bid amount");
+      return;
+    }
+    setMessage("");
+    setConfirmingBid(true);
+  }
+
   async function handleBid() {
     const response = await fetch(`${API_URL}/auctions/${joinedCode}/bid`, {
       method: "POST",
@@ -182,6 +193,7 @@ function App() {
       body: JSON.stringify({ participant_id: participantId, amount: Number(bidAmount) }),
     });
     const data = await response.json();
+    setConfirmingBid(false);
 
     if (!response.ok) {
       setMessage(data.detail);
@@ -412,7 +424,7 @@ function App() {
                 <h2>{status.current_player.playerName}</h2>
                 <span className="player-rating">{status.current_player.rating}</span>
 
-                {status.you_can_bid && (
+                {status.you_can_bid && !confirmingBid && (
                   <div className="bid-row">
                     <input
                       type="number"
@@ -420,12 +432,27 @@ function App() {
                       onChange={(e) => setBidAmount(e.target.value)}
                       placeholder="Bid"
                     />
-                    <button className="btn-gold" onClick={handleBid}>
+                    <button className="btn-gold" onClick={handleBidClick}>
                       Bid
                     </button>
                     <button className="btn-pass" onClick={handlePass}>
                       Pass
                     </button>
+                  </div>
+                )}
+
+                {status.you_can_bid && confirmingBid && (
+                  <div className="confirm-box">
+                    <p className="confirm-text">
+                      Bid <strong>{bidAmount}</strong> for{" "}
+                      {status.current_player.playerName}? Bids are final.
+                    </p>
+                    <div className="bid-row">
+                      <button className="btn-gold" onClick={handleBid}>
+                        Yes, bid {bidAmount}
+                      </button>
+                      <button onClick={() => setConfirmingBid(false)}>Cancel</button>
+                    </div>
                   </div>
                 )}
 

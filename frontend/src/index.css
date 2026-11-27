@@ -352,6 +352,24 @@ ul {
   color: var(--gold);
 }
 
+.confirm-box {
+  margin-top: 14px;
+}
+
+.confirm-text {
+  margin-bottom: 4px;
+}
+
+.confirm-text strong {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--gold);
+}
+
+.confirm-box .bid-row button {
+  flex: 1;
+}
+
 @media (min-width: 720px) {
   .app-shell {
     display: flex;
