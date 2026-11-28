@@ -34,6 +34,7 @@ function App() {
   const [wishlist, setWishlist] = useState([]);
   const [bidAmount, setBidAmount] = useState("");
   const [confirmingBid, setConfirmingBid] = useState(false);
+  const [confirmingPass, setConfirmingPass] = useState(false);
 
   function changeScreen(newScreen) {
     localStorage.setItem("screen", newScreen);
@@ -211,6 +212,7 @@ function App() {
       body: JSON.stringify({ participant_id: participantId, passed: true }),
     });
     const data = await response.json();
+    setConfirmingPass(false);
 
     if (!response.ok) {
       setMessage(data.detail);
@@ -253,7 +255,7 @@ function App() {
           <h1>Build Your Wishlist</h1>
 
           <div className="code-box">
-            <span className="code-label">Joining code</span>
+            <span className="code-label">Share this code so friends can join</span>
             <span className="code-value">{joinedCode}</span>
           </div>
 
@@ -442,7 +444,7 @@ function App() {
                 <h2>{status.current_player.playerName}</h2>
                 <span className="player-rating">{status.current_player.rating}</span>
 
-                {status.you_can_bid && !confirmingBid && (
+                {status.you_can_bid && !confirmingBid && !confirmingPass && (
                   <div className="bid-row">
                     <input
                       type="number"
@@ -453,7 +455,10 @@ function App() {
                     <button className="btn-gold" onClick={handleBidClick}>
                       Bid
                     </button>
-                    <button className="btn-pass" onClick={handlePass}>
+                    <button
+                      className="btn-pass"
+                      onClick={() => setConfirmingPass(true)}
+                    >
                       Pass
                     </button>
                   </div>
@@ -470,6 +475,20 @@ function App() {
                         Yes, bid {bidAmount}
                       </button>
                       <button onClick={() => setConfirmingBid(false)}>Cancel</button>
+                    </div>
+                  </div>
+                )}
+
+                {status.you_can_bid && confirmingPass && (
+                  <div className="confirm-box">
+                    <p className="confirm-text">
+                      Pass on {status.current_player.playerName}? Passes are final.
+                    </p>
+                    <div className="bid-row">
+                      <button className="btn-pass" onClick={handlePass}>
+                        Yes, pass
+                      </button>
+                      <button onClick={() => setConfirmingPass(false)}>Cancel</button>
                     </div>
                   </div>
                 )}
