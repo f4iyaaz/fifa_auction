@@ -35,6 +35,7 @@ function App() {
   const [bidAmount, setBidAmount] = useState("");
   const [confirmingBid, setConfirmingBid] = useState(false);
   const [confirmingPass, setConfirmingPass] = useState(false);
+  const [creating, setCreating] = useState(false);
 
   function changeScreen(newScreen) {
     localStorage.setItem("screen", newScreen);
@@ -75,20 +76,29 @@ function App() {
   }
 
   async function handleCreate() {
-    const response = await fetch(`${API_URL}/auctions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ host_name: name, budget: Number(budget) }),
-    });
-    const data = await response.json();
+    setCreating(true);
+    setMessage("");
 
-    if (!response.ok) {
-      setMessage(data.detail);
-      return;
+    try {
+      const response = await fetch(`${API_URL}/auctions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ host_name: name, budget: Number(budget) }),
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        setMessage(data.detail);
+        return;
+      }
+
+      saveSession(data.code, data.participant_id);
+      changeScreen("wishlist");
+    } catch (error) {
+      setMessage("Could not reach the server. Please try again.");
+    } finally {
+      setCreating(false);
     }
-
-    saveSession(data.code, data.participant_id);
-    changeScreen("wishlist");
   }
 
   async function handleJoin() {
@@ -255,7 +265,7 @@ function App() {
           <h1>Build Your Wishlist</h1>
 
           <div className="code-box">
-            <span className="code-label">Share this code so friends can join</span>
+            <span className="code-label">Joining code:</span>
             <span className="code-value">{joinedCode}</span>
           </div>
 
@@ -565,8 +575,14 @@ function App() {
             onChange={(e) => setBudget(e.target.value)}
             placeholder="Budget"
           />
-          <button className="btn-gold" onClick={handleCreate}>
-            Create Auction
+          <button className="btn-gold" onClick={handleCreate} disabled={creating}>
+            {creating ? (
+              <>
+                <span className="spinner"></span>Creating...
+              </>
+            ) : (
+              "Create Auction"
+            )}
           </button>
 
           <div className="lobby-divider">or join with a code</div>
@@ -598,7 +614,7 @@ function App() {
           className={`tab-btn ${page === "game" ? "tab-active" : ""}`}
           onClick={() => setPage("game")}
         >
-          Game
+          Auction
         </button>
         <button
           className={`tab-btn ${page === "rosters" ? "tab-active" : ""}`}
@@ -671,10 +687,12 @@ function RostersPage({ status }) {
               {r.name} — {r.budget_left} left
             </div>
             {r.won_players.length === 0 && <p className="waiting-text">No players yet</p>}
-            {r.won_players.map((p) => (
+            {r.won_players.map((p, index) => (
               <div className="player-row" key={p._id}>
                 <div className="player-info">
-                  <span className="player-name">{p.playerName}</span>
+                  <span className="player-name">
+                    <span className="player-serial">{index + 1}.</span> {p.playerName}
+                  </span>
                 </div>
                 <span className="player-rating">{p.rating}</span>
               </div>

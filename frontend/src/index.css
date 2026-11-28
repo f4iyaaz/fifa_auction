@@ -389,6 +389,30 @@ ul {
   font-weight: 600;
 }
 
+.btn-gold:disabled {
+  background: #F0DCA0;
+  color: #8A7A4A;
+  cursor: wait;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: -2px;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (min-width: 720px) {
   .app-shell {
     display: flex;
