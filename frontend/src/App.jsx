@@ -258,6 +258,26 @@ function App() {
     fetchWishlist();
   }, [screen, status, joinedCode, participantId]);
 
+  function isGoalkeeper(player) {
+    return (player.position || "").toUpperCase().includes("GK");
+  }
+
+  const gkPlayers = wishlist.filter(isGoalkeeper);
+  const otherPlayers = wishlist.filter((p) => !isGoalkeeper(p));
+
+  function renderWishlistRow(p, number) {
+    return (
+      <div className="player-row" key={p._id}>
+        <div className="player-info">
+          <span className="player-name">
+            <span className="player-serial">{number}.</span> {p.playerName}
+          </span>
+        </div>
+        <span className="player-rating">{p.rating}</span>
+      </div>
+    );
+  }
+
   function renderGameContent() {
     if (screen === "wishlist") {
       return (
@@ -265,7 +285,7 @@ function App() {
           <h1>Build Your Wishlist</h1>
 
           <div className="code-box">
-            <span className="code-label">Joining code:</span>
+            <span className="code-label">Share this code so friends can join</span>
             <span className="code-value">{joinedCode}</span>
           </div>
 
@@ -336,16 +356,22 @@ function App() {
 
             <div className="wishlist-col">
               <div className="section-title">Your Wishlist ({wishlist.length})</div>
-              {wishlist.map((p, index) => (
-                <div className="player-row" key={p._id}>
-                  <div className="player-info">
-                    <span className="player-name">
-                      <span className="player-serial">{index + 1}.</span> {p.playerName}
-                    </span>
-                  </div>
-                  <span className="player-rating">{p.rating}</span>
-                </div>
-              ))}
+
+              {gkPlayers.length > 0 && (
+                <>
+                  <div className="group-title">GK:</div>
+                  {gkPlayers.map((p, index) => renderWishlistRow(p, index + 1))}
+                </>
+              )}
+
+              {otherPlayers.length > 0 && (
+                <>
+                  <div className="group-title">Other:</div>
+                  {otherPlayers.map((p, index) =>
+                    renderWishlistRow(p, gkPlayers.length + index + 1)
+                  )}
+                </>
+              )}
             </div>
           </div>
 
@@ -614,7 +640,7 @@ function App() {
           className={`tab-btn ${page === "game" ? "tab-active" : ""}`}
           onClick={() => setPage("game")}
         >
-          Auction
+          Game
         </button>
         <button
           className={`tab-btn ${page === "rosters" ? "tab-active" : ""}`}
@@ -692,6 +718,10 @@ function RostersPage({ status }) {
                 <div className="player-info">
                   <span className="player-name">
                     <span className="player-serial">{index + 1}.</span> {p.playerName}
+                  </span>
+                  <span className="player-meta">
+                    {p.position}
+                    {p.price != null && ` · Bought for ${p.price}`}
                   </span>
                 </div>
                 <span className="player-rating">{p.rating}</span>
