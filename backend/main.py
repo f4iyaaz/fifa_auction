@@ -123,6 +123,7 @@ async def resolve_round(auction):
                 "tied_amount": None,
                 "current_turn_index": next_index,
                 "state": "FINISHED" if auction_finished else "BIDDING",
+                f"participants.$.won_prices.{player_id}": top,
                 "last_result": {
                     "outcome": "sold",
                     "player": player_name,
@@ -496,10 +497,16 @@ async def get_status(code: str, participant_id: str):
     for p in auction["participants"]:
         won_ids = [ObjectId(pid) for pid in p["won_players"]]
         won_players = await db.players.find({"_id": {"$in": won_ids}}).to_list(length=None)
+        prices = p.get("won_prices", {})
+        won_list = []
+        for wp in won_players:
+            item = serialize_player(wp)
+            item["price"] = prices.get(item["_id"])
+            won_list.append(item)
         rosters.append({
             "name": p["name"],
             "budget_left": p["budget_left"],
-            "won_players": [serialize_player(wp) for wp in won_players],
+            "won_players": won_list,
         })
 
     return {
