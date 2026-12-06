@@ -285,7 +285,7 @@ function App() {
           <h1>Build Your Wishlist</h1>
 
           <div className="code-box">
-            <span className="code-label">Share this code so friends can join</span>
+            <span className="code-label">Joining code:</span>
             <span className="code-value">{joinedCode}</span>
           </div>
 
@@ -640,7 +640,7 @@ function App() {
           className={`tab-btn ${page === "game" ? "tab-active" : ""}`}
           onClick={() => setPage("game")}
         >
-          Game
+          Auction
         </button>
         <button
           className={`tab-btn ${page === "rosters" ? "tab-active" : ""}`}
