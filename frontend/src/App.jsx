@@ -272,6 +272,7 @@ function App() {
           <span className="player-name">
             <span className="player-serial">{number}.</span> {p.playerName}
           </span>
+          <span className="player-meta">{p.position}</span>
         </div>
         <span className="player-rating">{p.rating}</span>
       </div>
@@ -453,6 +454,7 @@ function App() {
                     <div className="player-row" key={p._id}>
                       <div className="player-info">
                         <span className="player-name">{p.playerName}</span>
+                        <span className="player-meta">{p.position}</span>
                       </div>
                       <div className="player-row-main">
                         <span className="player-rating">{p.rating}</span>
@@ -478,6 +480,7 @@ function App() {
               <div className="on-the-clock">
                 <div className="player-meta">{status.current_player.club}</div>
                 <h2>{status.current_player.playerName}</h2>
+                <div className="player-meta">{status.current_player.position}</div>
                 <span className="player-rating">{status.current_player.rating}</span>
 
                 {status.you_can_bid && !confirmingBid && !confirmingPass && (
@@ -719,10 +722,10 @@ function RostersPage({ status }) {
                   <span className="player-name">
                     <span className="player-serial">{index + 1}.</span> {p.playerName}
                   </span>
-                  <span className="player-meta">
-                    {p.position}
-                    {p.price != null && ` · Bought for ${p.price}`}
-                  </span>
+                  <span className="player-meta">{p.position}</span>
+                  {p.price != null && (
+                    <span className="player-meta player-price">Price: {p.price}</span>
+                  )}
                 </div>
                 <span className="player-rating">{p.rating}</span>
               </div>
