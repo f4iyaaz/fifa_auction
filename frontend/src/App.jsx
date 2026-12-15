@@ -412,6 +412,15 @@ function App() {
                   <>
                     {status.last_result.winner} won {status.last_result.player} for{" "}
                     {status.last_result.amount}
+                    <img
+                      className="result-image"
+                      src={
+                        status.last_result.winner === status.your_name
+                          ? "/won.jpg"
+                          : "/lost.jpg"
+                      }
+                      alt=""
+                    />
                   </>
                 )}
                 {status.last_result.outcome === "unsold" && (

@@ -476,3 +476,11 @@ ul {
     min-width: 0;
   }
 }
+
+.result-image {
+  display: block;
+  width: 140px;
+  max-width: 100%;
+  border-radius: 10px;
+  margin: 10px auto 4px auto;
+}
