@@ -389,16 +389,27 @@ async def call_player(code: str, data: CallPlayer):
     if data.player_id in sold_ids:
         raise HTTPException(status_code=400, detail="Player already sold")
 
+    # Only people who can still afford the minimum bid take part in this round
+    eligible = [
+        p["id"] for p in auction["participants"] if p["budget_left"] >= MIN_BID
+    ]
+
     await db.auctions.update_one(
         {"code": auction["code"]},
         {
             "$set": {
                 "current_player_id": data.player_id,
                 "bids": {},
-                "eligible_bidders": [p["id"] for p in auction["participants"]],
+                "eligible_bidders": eligible,
             }
         },
     )
+
+    # Nobody can afford a bid: close the round right away as unsold
+    if not eligible:
+        updated = await db.auctions.find_one({"code": auction["code"]})
+        await resolve_round(updated)
+
     return {"message": "Player called, bidding is open", "player_id": data.player_id}
 
 class PlaceBid(BaseModel):
@@ -511,6 +522,7 @@ async def get_status(code: str, participant_id: str):
 
     return {
     "state": auction["state"],
+    "your_name": names[participant_id],
     "is_host": participant_id == auction["host_id"],
     "is_your_turn": bool(turn_order) and turn_index is not None and participant_id == turn_order[turn_index],
     "current_turn": current_turn,
